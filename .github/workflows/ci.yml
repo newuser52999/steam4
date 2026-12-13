@@ -7,16 +7,21 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout SHA-256 Git repository
+      - name: Download source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git init --object-format=sha256
-          git remote add origin https://github.com/newuser52999/steam4.git
-          git fetch --depth=1 origin refs/heads/main
-          git checkout -B main FETCH_HEAD
+          curl -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/newuser52999/steam4/tarball/main -o source.tar.gz
+          mkdir source
+          tar -xzf source.tar.gz --strip-components=1 -C source
+          cp -R source/. .
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
