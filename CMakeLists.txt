@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.16)
+project(MTBStudioXSteamModules LANGUAGES CXX)
+
+enable_testing()
+
+add_executable(steam_capabilities_test tests/steam_capabilities_test.cpp)
+target_include_directories(steam_capabilities_test PRIVATE include)
+target_compile_features(steam_capabilities_test PRIVATE cxx_std_14)
+add_test(NAME steam_capabilities_test COMMAND steam_capabilities_test)
+
+add_executable(steam_runtime_adapter_test tests/steam_runtime_adapter_test.cpp)
+target_include_directories(steam_runtime_adapter_test PRIVATE include)
+target_compile_features(steam_runtime_adapter_test PRIVATE cxx_std_14)
+add_test(NAME steam_runtime_adapter_test COMMAND steam_runtime_adapter_test)
